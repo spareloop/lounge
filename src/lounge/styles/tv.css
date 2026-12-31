@@ -1,0 +1,73 @@
+/* The TV layout (tv/TvApp.tsx). Sized in vw/vh so it's the same on every TV,
+   and cheap to draw: transforms and opacity only, no blur, no shadows on images. */
+body.lg-tv-on { overflow: hidden; }
+body.lg-tv-on .top-nav, body.lg-tv-on nav.navbar { display: none !important; }
+.lounge .lg-tvapp { position: fixed; inset: 0; z-index: 1040; background: #0b0a09; color: var(--lg-ivory); font-size: 1.75vw; line-height: 1.3; cursor: default; }
+.lounge .lg-tv-view, .lounge .lg-tv-screen { position: absolute; inset: 0; overflow: hidden; }
+.lounge .lg-tv-view[hidden] { display: none; }
+
+.lounge .lg-tv-back { position: absolute; right: 0; top: 0; width: 74%; height: 78%; overflow: hidden; }
+.lounge .lg-tv-back img, .lounge .lg-tv-back video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.lounge .lg-tv-back.is-tall img, .lounge .lg-tv-back.is-tall video { object-fit: contain; object-position: 78% 50%; }
+.lounge .lg-tv-back img { animation: lg-fade .5s ease; }
+.lounge .lg-tv-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0b0a09 0%, rgba(11, 10, 9, .78) 26%, rgba(11, 10, 9, .05) 62%), linear-gradient(0deg, #0b0a09 2%, rgba(11, 10, 9, .6) 30%, rgba(11, 10, 9, 0) 58%); }
+
+.lounge .lg-tv-head { position: absolute; left: 8.4vw; top: 7vh; width: 50vw; height: 38vh; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.2vh; padding-bottom: 2.4vh; }
+.lounge .lg-tv-head h1 { font-family: var(--lg-display); font-weight: 500; font-size: 3.5vw; line-height: 1.08; letter-spacing: -.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+.lounge .lg-tv-meta { display: flex; flex-wrap: wrap; gap: 0 1.6vw; font-size: 1.6vw; color: #d3ccc2; }
+.lounge .lg-tv-meta span:first-child { color: var(--lg-accent-text); }
+.lounge .lg-tv-cast { font-family: var(--lg-display); font-style: italic; font-size: 1.9vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lounge .lg-tv-text { font-size: 1.6vw; color: #d3ccc2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+.lounge .lg-tv-rows { position: absolute; left: 8.4vw; right: 0; top: 47vh; bottom: 0; }
+.lounge .lg-tv-track { position: absolute; inset: 0; transition: transform .2s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.lounge .lg-tv-row { position: absolute; left: 0; right: 0; opacity: .5; transition: opacity .2s; }
+.lounge .lg-tv-row.is-active { opacity: 1; }
+.lounge .lg-tv-row.is-past { opacity: 0; }
+.lounge .lg-tv-row h2 { height: 6.5vh; display: flex; align-items: baseline; gap: 1.4vw; font-family: var(--lg-text); font-weight: 600; font-size: 1.85vw; white-space: nowrap; overflow: hidden; padding-right: 3vw; }
+.lounge .lg-tv-row h2 i { font-style: normal; font-weight: 400; font-size: 1.45vw; color: var(--lg-muted); overflow: hidden; text-overflow: ellipsis; }
+.lounge .lg-tv-strip { position: relative; transition: transform .2s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.lounge .lg-tv-item { position: absolute; top: 0; }
+.lounge .lg-tv-pic { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: .5vw; overflow: hidden; background: #1b1815; }
+.lounge .lg-tv-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lounge .lg-tv-pic.is-tall img { object-fit: contain; }
+.lounge .lg-tv-pic.is-portrait { aspect-ratio: 2 / 3; }
+.lounge .lg-tv-pic.is-portrait img { object-position: 50% 20%; }
+.lounge .lg-tv-pic > i { position: absolute; right: .5vw; bottom: .5vw; padding: 0 .5vw; border-radius: .2vw; background: rgba(0, 0, 0, .75); font-style: normal; font-size: 1.3vw; }
+.lounge .lg-tv-pic > b { position: absolute; left: 0; right: 0; bottom: 0; height: .4vw; background: rgba(242, 237, 230, .3); }
+.lounge .lg-tv-pic > b em { display: block; height: 100%; background: var(--lg-accent); }
+.lounge .lg-tv-cat { position: absolute; left: 0; right: 0; bottom: 0; padding: 4vh 1vw .9vw; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); font-family: var(--lg-display); font-size: 2vw; line-height: 1.1; }
+.lounge .lg-tv-cat i { display: block; font: 400 1.3vw/1.3 var(--lg-text); color: #cfc8be; }
+.lounge .lg-tv-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: .9vh; font-size: 1.55vw; line-height: 1.25; overflow-wrap: anywhere; }
+.lounge .lg-tv-row.is-performer .lg-tv-name { -webkit-line-clamp: 1; }
+.lounge .lg-tv-sub { font-size: 1.3vw; color: var(--lg-muted); }
+.lounge .lg-tv-btn { display: flex; align-items: center; justify-content: center; gap: .7vw; height: 8vh; border-radius: 4vh; background: rgba(242, 237, 230, .14); font-size: 1.65vw; font-weight: 600; white-space: nowrap; }
+.lounge .lg-tv-btn .lg-icon { width: 2vw; height: 2vw; }
+.lounge .lg-tv-btn.is-on { color: var(--lg-accent-text); }
+/* Focus: one unmistakable thing on screen. */
+.lounge .lg-tv-item.is-focus .lg-tv-pic { box-shadow: 0 0 0 .32vw #0b0a09, 0 0 0 .62vw var(--lg-ivory); }
+.lounge .lg-tv-item.is-focus .lg-tv-btn { background: var(--lg-accent); color: var(--lg-on-accent); }
+.lounge .lg-tv-item.is-focus .lg-tv-name { color: #fff; font-weight: 600; }
+.lounge .lg-tv-wait { color: var(--lg-muted); padding-top: 4vh; }
+
+.lounge .lg-tv-menu { position: absolute; left: 0; top: 0; bottom: 0; width: 5.6vw; display: flex; flex-direction: column; justify-content: center; gap: 1.2vh; padding: 0 .9vw; overflow: hidden; background: linear-gradient(90deg, #0b0a09 72%, rgba(11, 10, 9, 0)); transition: width .18s; }
+.lounge .lg-tv-menu.is-open { width: 24vw; background: linear-gradient(90deg, #0b0a09 70%, rgba(11, 10, 9, 0)); }
+.lounge .lg-tv-menu button { display: flex; align-items: center; gap: 1.2vw; height: 8vh; padding: 0 .9vw; border-radius: 4vh; color: var(--lg-muted); font-size: 1.8vw; white-space: nowrap; }
+.lounge .lg-tv-menu .lg-icon { width: 2vw; height: 2vw; }
+.lounge .lg-tv-menu button span { opacity: 0; }
+.lounge .lg-tv-menu.is-open button span { opacity: 1; }
+.lounge .lg-tv-menu button.is-current { color: var(--lg-ivory); }
+.lounge .lg-tv-menu button.is-focus { width: 20vw; background: var(--lg-accent); color: var(--lg-on-accent); }
+
+/* Overlays opened from the TV layout. */
+body.lg-tv-on .lounge .lg-drawer-wrap { z-index: 1060; }
+body.lg-tv-on .lounge .lg-drawer { width: 50vw; }
+body.lg-tv-on .lounge .lg-drawer-body { zoom: 1.35; } /* read from the couch */
+.lounge .lg-player.is-tv { font-size: 1.75vw; }
+.lounge .lg-player.is-tv .lg-pl-title p { font-size: 2.6vw; }
+.lounge .lg-player.is-tv .lg-pl-title span, .lounge .lg-player.is-tv .lg-pl-time, .lounge .lg-player.is-tv .lg-pl-keys { font-size: 1.6vw; }
+.lounge .lg-player.is-tv .lg-pl-panel h2 { font-size: 3vw; }
+.lounge .lg-player.is-tv .lg-btn { font-size: 1.7vw; height: 8vh; border-radius: 4vh; padding: 0 2vw; }
+.lounge .lg-player.is-tv .lg-pl-name { font-size: 1.5vw; }
+.lounge .lg-player.is-tv .lg-star { width: 4vw; height: 4vw; }
+.lounge .lg-player.is-tv .lg-star .lg-icon { width: 2.8vw; height: 2.8vw; }

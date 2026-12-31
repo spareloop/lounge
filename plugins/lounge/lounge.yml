@@ -1,0 +1,11 @@
+name: Lounge
+description: A cinematic way to browse Stash. A home page with a rotating feature and rows, Performers and Categories pages with live previews, performer profiles, ambient mode, TV mode, and an optional matching look for all of Stash. Its settings are behind the gear on any Lounge page.
+version: 1.0.3
+url: https://github.com/spareloop/lounge
+ui:
+  javascript:
+    - lounge.js
+  css:
+    - lounge.css
+  assets:
+    /: assets

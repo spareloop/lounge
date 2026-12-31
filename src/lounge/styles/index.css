@@ -1,0 +1,11 @@
+/* Lounge styles. Everything is scoped under .lounge (Lounge's own pages) or
+   body.lounge-site (the optional look for the rest of Stash), so nothing
+   changes in Stash unless Lounge is showing or the site-wide look is on. */
+@import './base.css';
+@import './settings.css';
+@import './intro-skip.css';
+@import './player.css';
+@import './tv.css';
+@import './site.css';
+@import './afterdark.css';
+@import './companion.css';

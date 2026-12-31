@@ -1,0 +1,63 @@
+/* The voice companion: a glowing button bottom right, captions above it, a panel with the conversation. */
+.lounge .lg-voice { position: fixed; right: 24px; bottom: 24px; z-index: 2100; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; }
+.lounge .lg-voice > * { pointer-events: auto; }
+.lounge .lg-voice-orb {
+  position: relative; width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer; touch-action: none; user-select: none;
+  display: grid; place-items: center; color: var(--lg-on-accent, #111);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--lg-accent) 70%, #fff), var(--lg-accent) 60%, color-mix(in srgb, var(--lg-accent) 60%, #000));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08) inset;
+  transition: transform .2s var(--lg-ease, ease), box-shadow .2s;
+}
+.lounge .lg-voice-orb:hover { transform: scale(1.06); }
+.lounge .lg-voice-orb:focus-visible { outline: 2px solid var(--lg-ivory, #fff); outline-offset: 4px; }
+.lounge .lg-voice-ring { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid transparent; pointer-events: none; }
+.lounge .lg-voice.is-recording .lg-voice-orb { transform: scale(1.12); background: radial-gradient(circle at 35% 30%, #ff7a9a, #e0244f 60%, #7d0f2a); color: #fff; }
+.lounge .lg-voice.is-recording .lg-voice-ring { border-color: rgba(255, 60, 100, .7); animation: lg-voice-pulse 1.1s ease-out infinite; }
+.lounge .lg-voice.is-listening .lg-voice-ring,
+.lounge .lg-voice.is-thinking .lg-voice-ring,
+.lounge .lg-voice.is-connecting .lg-voice-ring { border-top-color: var(--lg-accent); border-right-color: color-mix(in srgb, var(--lg-accent) 40%, transparent); animation: lg-voice-spin .9s linear infinite; }
+.lounge .lg-voice.is-speaking .lg-voice-ring { border-color: color-mix(in srgb, var(--lg-accent) 70%, transparent); animation: lg-voice-breathe 1.4s ease-in-out infinite; }
+.lounge .lg-voice.is-error .lg-voice-orb { filter: grayscale(.7) brightness(.8); }
+@keyframes lg-voice-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes lg-voice-spin { to { transform: rotate(360deg); } }
+@keyframes lg-voice-breathe { 0%, 100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.18); opacity: 1; } }
+
+.lounge .lg-voice-caption {
+  max-width: min(420px, calc(100vw - 48px)); margin: 0; padding: 12px 16px; border-radius: 14px 14px 4px 14px;
+  background: rgba(12, 10, 12, .82); backdrop-filter: blur(12px); color: var(--lg-text, #eee); font-size: 15px; line-height: 1.45;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .45); animation: lg-voice-in .25s var(--lg-ease, ease);
+}
+.lounge .lg-voice-caption.is-error { color: #ffb3b3; }
+@keyframes lg-voice-in { from { opacity: 0; transform: translateY(6px); } }
+
+.lounge .lg-voice-panel {
+  width: min(380px, calc(100vw - 48px)); max-height: min(520px, 70vh); display: flex; flex-direction: column;
+  background: rgba(14, 12, 14, .92); backdrop-filter: blur(16px); border: 1px solid var(--lg-line, rgba(255, 255, 255, .08));
+  border-radius: 16px; box-shadow: 0 16px 50px rgba(0, 0, 0, .6); overflow: hidden; animation: lg-voice-in .2s var(--lg-ease, ease);
+}
+.lounge .lg-voice-panel header { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 16px; border-bottom: 1px solid var(--lg-line, rgba(255, 255, 255, .08)); }
+.lounge .lg-voice-tools { display: flex; align-items: center; gap: 14px; padding: 8px 16px; border-bottom: 1px solid var(--lg-line, rgba(255, 255, 255, .08)); }
+.lounge .lg-voice-tools .lg-link-btn { font-size: 13px; white-space: nowrap; }
+.lounge .lg-voice-tools .lg-link-btn:last-child { margin-left: auto; }
+.lounge .lg-voice-panel header strong { font-family: var(--lg-display, inherit); font-size: 18px; }
+.lounge .lg-voice-who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.lounge .lg-voice-status { color: var(--lg-muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lounge .lg-voice-log { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.lounge .lg-voice-log p { margin: 0; padding: 8px 12px; border-radius: 12px; max-width: 88%; font-size: 14px; line-height: 1.4; }
+.lounge .lg-voice-log p.is-you { align-self: flex-end; background: color-mix(in srgb, var(--lg-accent) 22%, transparent); }
+.lounge .lg-voice-log p.is-her { align-self: flex-start; background: rgba(255, 255, 255, .06); }
+.lounge .lg-voice-log p.lg-hint { max-width: none; padding: 0; background: none; }
+.lounge .lg-voice-panel form { padding: 10px 12px 12px; border-top: 1px solid var(--lg-line, rgba(255, 255, 255, .08)); }
+.lounge .lg-voice-panel form .lg-input { width: 100%; }
+.lounge .lg-voice-panel .lg-error { margin: 0 16px 8px; }
+.lounge .lg-voice-chip { border: 1px solid var(--lg-line, rgba(255, 255, 255, .15)); background: none; color: var(--lg-muted); border-radius: 999px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
+.lounge .lg-voice-chip.is-on { border-color: var(--lg-accent); color: var(--lg-accent-text, var(--lg-accent)); background: color-mix(in srgb, var(--lg-accent) 15%, transparent); }
+.lounge .lg-voice-pick { display: flex; gap: 8px; align-items: center; }
+
+@media (max-width: 600px) {
+  .lounge .lg-voice { right: 14px; bottom: 14px; }
+  .lounge .lg-voice-orb { width: 54px; height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lounge .lg-voice-ring { animation: none !important; }
+}

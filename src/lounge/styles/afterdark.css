@@ -1,0 +1,58 @@
+/* After dark (body.lounge-afterdark, this device only, Shift+D): deep red and black, a neon accent
+   (set in theme/accent.ts), grain over everything, a red glow around moving pictures, and quicker,
+   harder changes instead of slow fades. */
+body.lounge-afterdark .lounge {
+  --lg-ink: #0b0506;
+  --lg-surface: #170a0c;
+  --lg-raised: #250f13;
+  --lg-line: #4a1a22;
+  --lg-ivory: #fbeef0;
+  --lg-muted: #c08a93;
+  --lg-ease: cubic-bezier(.3, .9, .3, 1);
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(160, 10, 40, .28), rgba(11, 5, 6, 0) 60%),
+    var(--lg-ink);
+}
+/* Grain: a still noise tile, jittered a few times a second. Transform only, so it's cheap. */
+body.lounge-afterdark .lounge::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 1900; /* above the page, under the player, Ambient and dialogs */
+  pointer-events: none;
+  opacity: .1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .8 0 0 0 0 .85 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: lg-dark-grain .9s steps(5) infinite;
+  mix-blend-mode: overlay;
+}
+@keyframes lg-dark-grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-2%, 3%); } 40% { transform: translate(3%, -2%); }
+  60% { transform: translate(-3%, -3%); } 80% { transform: translate(2%, 2%); } 100% { transform: translate(0, 0); }
+}
+/* A warm red glow around what moves */
+body.lounge-afterdark .lounge .lg-spot-stage,
+body.lounge-afterdark .lounge .lg-phero-figure,
+body.lounge-afterdark .lounge .lg-pgrid-panel .lg-spot-stage { box-shadow: 0 0 0 1px rgba(255, 42, 109, .25), 0 20px 90px rgba(220, 20, 70, .35); }
+body.lounge-afterdark .lounge .lg-hero::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 40%; z-index: -1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(120, 0, 30, .35), rgba(120, 0, 30, 0));
+}
+body.lounge-afterdark .lounge .lg-scene-link:hover .lg-media,
+body.lounge-afterdark .lounge .lg-performer:hover .lg-portrait,
+body.lounge-afterdark .lounge .lg-pcard:focus-visible .lg-portrait { box-shadow: 0 0 0 2px var(--lg-accent), 0 10px 40px rgba(255, 42, 109, .45); }
+body.lounge-afterdark .lounge .lg-player .lg-pl-video { filter: saturate(1.12) contrast(1.05); }
+body.lounge-afterdark .lounge .lg-player { box-shadow: inset 0 0 160px rgba(200, 0, 50, .35); }
+/* Harder cuts: shorter fades, more saturated pictures */
+body.lounge-afterdark .lounge .lg-media img, body.lounge-afterdark .lounge .lg-portrait img { filter: saturate(1.15) contrast(1.05); }
+body.lounge-afterdark .lounge .lg-reel-moment, body.lounge-afterdark .lounge .lg-ambient-slot { transition-duration: .45s; }
+body.lounge-afterdark .lounge .lg-hero-media { animation-duration: .35s; }
+body.lounge-afterdark .lounge img.lg-fb { transition-duration: .3s; }
+body.lounge-afterdark .lounge .lg-pp-title, body.lounge-afterdark .lounge .lg-hero-title, body.lounge-afterdark .lounge .lg-phero-name {
+  text-shadow: 0 0 40px rgba(255, 42, 109, .45);
+}
+/* The rest of Stash, when its Lounge look is on too */
+body.lounge-afterdark.lounge-site {
+  --lg-ink: #0b0506; --lg-surface: #170a0c; --lg-raised: #250f13; --lg-line: #4a1a22; --lg-ivory: #fbeef0; --lg-muted: #c08a93;
+  background: #0b0506;
+}
+@media (prefers-reduced-motion: reduce) { body.lounge-afterdark .lounge::after { animation: none; } }

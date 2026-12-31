@@ -1,0 +1,21 @@
+{
+  "name": "lounge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "demo:init": "node demo/init.mjs",
+    "demo:media": "node demo/media.mjs",
+    "demo:extras": "node demo/extras.mjs",
+    "demo:seed": "node demo/seed.mjs",
+    "check": "tsc -p tsconfig.json",
+    "build:prod": "node scripts/build.mjs --production",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "esbuild": "^0.25.12",
+    "typescript": "5.9"
+  }
+}

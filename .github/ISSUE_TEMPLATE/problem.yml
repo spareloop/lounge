@@ -1,0 +1,32 @@
+name: Report a problem
+description: Something in Lounge or Lounge Tidy doesn't work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The easiest way is from inside Lounge: **settings (the gear) → Report a problem**. It fills in the technical details here for you.
+
+        Reports are public. Please don't include titles, names or file paths from your library, and keep screenshots **work-safe**: GitHub doesn't allow explicit content.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      placeholder: |
+        1. Open…
+        2. Click…
+  - type: textarea
+    id: details
+    attributes:
+      label: Technical details
+      description: From Lounge's settings → Report a problem. If Lounge won't open at all, give your Lounge, Stash and browser versions, and any red errors from the browser's console (F12).
+      render: text
+    validations:
+      required: true

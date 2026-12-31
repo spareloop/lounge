@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lounge, a cinematic plugin for Stash</title>
+<meta name="description" content="A free plugin that gives Stash a cinematic home page, proper pages for performers and a full-screen player. Same library, better seat.">
+<meta name="theme-color" content="#0d0c0b">
+<meta property="og:title" content="Lounge, a cinematic plugin for Stash">
+<meta property="og:description" content="A cinematic home page, proper pages for performers and a full-screen player. Same library, better seat.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spareloop.github.io/lounge/">
+<meta property="og:image" content="https://spareloop.github.io/lounge/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#install">Skip to install</a>
+
+<header class="top">
+  <a class="brand" href="./">Lounge</a>
+  <nav aria-label="Page">
+    <a href="#needs">What you need</a>
+    <a href="https://github.com/spareloop/lounge">GitHub</a>
+    <a class="btn" href="#install">Install</a>
+  </nav>
+</header>
+
+<main>
+<section class="opening">
+  <div class="opening-text">
+    <h1>Your Stash, from a better seat</h1>
+    <p>Lounge is a free plugin that turns Stash into something you’d happily put on the big screen. It’s the same library underneath, and your files stay exactly where they are.</p>
+  </div>
+
+  <div class="compare" id="compare">
+    <div class="compare-frame">
+      <img class="after" src="img/home.webp" srcset="img/home-s.webp 1080w, img/home.webp 2160w" sizes="(min-width: 1500px) 1400px, 100vw" width="2160" height="1350" alt="Lounge’s home page: a film playing across the top, with Continue watching below">
+      <img class="before" src="img/stock-home.webp" srcset="img/stock-home-s.webp 1080w, img/stock-home.webp 2160w" sizes="(min-width: 1500px) 1400px, 100vw" width="2160" height="1350" alt="The same library on Stash’s own front page">
+      <span class="tag tag-before" aria-hidden="true">Stash</span>
+      <span class="tag tag-after" aria-hidden="true">With Lounge</span>
+      <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <input type="range" min="0" max="100" value="81" aria-label="How much of the picture shows Lounge">
+    </div>
+    <div class="compare-foot">
+      <p>Drag across the picture. Both sides are the same library.</p>
+      <div class="seg" role="radiogroup" aria-label="Page to compare">
+        <button type="button" role="radio" aria-checked="true" data-pair="home">Home</button>
+        <button type="button" role="radio" aria-checked="false" data-pair="perf">Performers</button>
+        <button type="button" role="radio" aria-checked="false" data-pair="profile">Profile</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene wide">
+  <div class="words">
+    <h2>It opens on something to watch</h2>
+    <p>A scene is already playing when you arrive. Below it is whatever you left half finished, then suggestions based on what you watch. You choose which rows appear, and in what order.</p>
+  </div>
+  <figure class="clip"><video poster="img/clip-home.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Recording: the home page changing its featured scene, then scrolling through rows of suggestions"><source src="clips/home.mp4" type="video/mp4"><source src="clips/home.webm" type="video/webm"></video></figure>
+</section>
+
+<section class="scene people">
+  <div class="words">
+    <h2>Everyone gets a proper page</h2>
+    <p>Their best moments play behind their name, above their scenes, galleries and the people they appear with.</p>
+  </div>
+  <img class="people-main" loading="lazy" src="img/profile.webp" srcset="img/profile-s.webp 1080w, img/profile.webp 2160w" sizes="(min-width: 860px) 62vw, 100vw" width="2160" height="1350" alt="A performer’s page, with a reel of their scenes playing behind their name">
+  <figure class="clip people-a"><video poster="img/clip-perf.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Recording: resting on a card plays a clip, and choosing it opens a larger view"><source src="clips/perf.mp4" type="video/mp4"><source src="clips/perf.webm" type="video/webm"></video>
+    <figcaption>Rest on a card for a clip. Choose it for the full view.</figcaption></figure>
+  <figure class="people-b"><img loading="lazy" src="img/compare.webp" width="1200" height="720" alt="Three performers side by side with plays, last watched and ratings">
+    <figcaption>Can’t decide? Put two or three side by side.</figcaption></figure>
+</section>
+
+<section class="scene player">
+  <img loading="lazy" src="img/player.webp" srcset="img/player-s.webp 1080w, img/player.webp 2160w" sizes="100vw" width="2160" height="1350" alt="The full-screen player, with what’s next along the bottom">
+  <div class="words">
+    <h2>Then the lights go down</h2>
+    <p>The player fills the window, or the whole screen if you press F. It carries on from where you stopped, and lines up what’s next. When a scene ends it asks for a rating, so your best ones are easy to find again.</p>
+  </div>
+</section>
+
+<section class="scene ambient">
+  <figure class="clip"><video poster="img/clip-ambient.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Recording: Ambient mode drifting from one scene to the next under a soft haze"><source src="clips/ambient.mp4" type="video/mp4"><source src="clips/ambient.webm" type="video/webm"></video></figure>
+  <div class="words">
+    <h2>Or just leave it on</h2>
+    <p>Ambient mode drifts from scene to scene, full screen, with a soft haze over the picture and the sound off. Let it run in the background, and press Enter when something catches your eye.</p>
+  </div>
+</section>
+
+<section class="scene screens">
+  <div class="words">
+    <h2>On the sofa, or in bed</h2>
+    <p>The TV layout has big text and works with a remote or arrow keys, in any browser. On a phone, everything fits your thumb.</p>
+  </div>
+  <figure class="clip tv"><video poster="img/clip-tv.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Recording: moving through the TV layout with a remote"><source src="clips/tv.mp4" type="video/mp4"><source src="clips/tv.webm" type="video/webm"></video></figure>
+  <div class="phones">
+    <img loading="lazy" src="img/phone-home.webp" width="780" height="1600" alt="The home page on a phone">
+    <img loading="lazy" src="img/phone-profile.webp" width="780" height="1600" alt="A performer’s page on a phone">
+  </div>
+</section>
+
+<section class="scene try">
+  <div class="words">
+    <h2>Pick a colour</h2>
+    <p>Go on, these work. Lounge can carry your colour through the rest of Stash too, so everything matches.</p>
+    <div class="swatches" role="radiogroup" aria-label="Accent colour">
+      <button type="button" role="radio" aria-checked="true" data-accent="brass" style="--c:#c9a36a" aria-label="Brass"></button>
+      <button type="button" role="radio" aria-checked="false" data-accent="rose" style="--c:#d98a9b" aria-label="Rose"></button>
+      <button type="button" role="radio" aria-checked="false" data-accent="jade" style="--c:#4fb08c" aria-label="Jade"></button>
+      <button type="button" role="radio" aria-checked="false" data-accent="ice" style="--c:#7fb3d5" aria-label="Ice"></button>
+      <button type="button" role="radio" aria-checked="false" data-accent="violet" style="--c:#a68be0" aria-label="Violet"></button>
+    </div>
+  </div>
+  <img id="accent-shot" loading="lazy" src="img/accent-brass.webp" width="1800" height="1140" alt="Lounge’s home page in the colour you picked">
+</section>
+
+<section class="scene try flip">
+  <div class="words">
+    <h2>Sharing with the family?</h2>
+    <p>Family mode keeps what Lounge says and offers suitable for everyone, on every device at once. Performers become people, scenes become videos, and the adult features disappear.</p>
+    <button type="button" class="switch" role="switch" aria-checked="false" id="family"><span class="switch-track" aria-hidden="true"></span>Family mode</button>
+    <p class="small">It changes Lounge’s wording and features. It doesn’t filter your library.</p>
+  </div>
+  <div class="swap" id="family-shot">
+    <img loading="lazy" src="img/family-off.webp" width="1800" height="1050" alt="The Performers page, with filters for hair colour and age">
+    <img loading="lazy" class="on" src="img/family-on.webp" width="1800" height="1050" alt="" >
+  </div>
+</section>
+
+<section class="scene titles">
+  <div class="words">
+    <h2>Messy titles, sorted while you sleep</h2>
+    <p>Lounge Tidy is an optional add-on. It suggests better titles using an AI model on your own hardware, and finds repeated intros so they can be skipped. You approve every change, and can undo it.</p>
+    <p>There’s an optional adult mode in there too. It’s off until you switch it on.</p>
+  </div>
+  <table>
+    <caption>Real suggestions from Lounge Tidy, using a 31B model</caption>
+    <thead><tr><th scope="col">Before</th><th scope="col">Suggested</th></tr></thead>
+    <tbody>
+      <tr><td>FIRE AND ICE ✨✨ SINTEL FULL HD | Northlight</td><td>Fire and Ice Sintel</td></tr>
+      <tr><td>the.long.search.2010.720p.x264-final</td><td>The Long Search</td></tr>
+      <tr><td>Apple thieves CAUGHT on camera?? 🐿️🍎 #bunny #forest #funny</td><td>Apple Thieves Caught on Camera</td></tr>
+      <tr><td>Morning in the Meadow</td><td class="same">Left alone, it’s fine already</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="scene next">
+  <div class="words">
+    <h2>Coming next</h2>
+    <p>Both of these are working in testing and aren’t released yet. There are no dates, so nothing gets rushed.</p>
+  </div>
+  <figure><picture><source media="(max-width: 860px)" srcset="img/voice-s.webp" width="740" height="810"><img loading="lazy" src="img/voice.webp" width="1800" height="1140" alt="The voice companion’s panel over Lounge’s home page. Asked for something with a dragon in it, it suggests A Small Dragon and offers to put it on"></picture>
+    <figcaption>An example conversation. The finished version may look different.</figcaption></figure>
+  <div class="next-list">
+    <div>
+      <h3>A voice companion</h3>
+      <p>Hold a key and say what you feel like watching. It knows what’s on screen, answers out loud, and can play, skip, rate or open things for you.</p>
+      <p>It runs on your own hardware, so nothing you say leaves home. A graphics card is best for now, and a version that doesn’t need one is planned. It’s made for grown-ups, so Family mode hides it.</p>
+    </div>
+    <div>
+      <h3>An app for Android TV</h3>
+      <p>Lounge on the big screen without opening a browser, and a PIN to keep it yours.</p>
+    </div>
+    <p class="small">Missing something? <a href="https://github.com/spareloop/lounge/issues/new?template=idea.yml">Suggest an idea</a>.</p>
+  </div>
+</section>
+
+<section class="scene needs" id="needs">
+  <h2>What you need</h2>
+  <div class="needs-cols">
+    <div>
+      <h3>For Lounge</h3>
+      <p>Stash v0.32 or newer, and an up-to-date browser. That’s all. It runs in the browser, so any computer that runs Stash will do.</p>
+    </div>
+    <div>
+      <h3>For Lounge Tidy, if you want it</h3>
+      <p>Python 3. For the AI parts, a server you run yourself, such as Ollama or LM Studio, on the Stash computer or another one at home. <a href="https://github.com/spareloop/lounge/blob/main/docs/HARDWARE.md">See what hardware suits you</a>.</p>
+    </div>
+    <div>
+      <h3>What it sends anywhere</h3>
+      <p>Nothing. There’s no tracking and no account. Lounge talks to your Stash, and Tidy talks to the AI server you choose.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene install" id="install">
+  <h2>Install it in a minute</h2>
+  <ol>
+    <li><p>In Stash, open <b>Settings</b>, then <b>Plugins</b>. Under <b>Available Plugins</b>, choose <b>Add source</b>.</p></li>
+    <li><p>Call it <b>Lounge</b> and paste this as the source URL:</p>
+      <div class="url"><code id="url">https://spareloop.github.io/<wbr>lounge/index.yml</code><button type="button" class="btn" id="copy">Copy</button></div></li>
+    <li><p>Open the new source, tick <b>Lounge</b> (and <b>Lounge Tidy</b> if you’d like it), choose <b>Install</b>, and reload the page. Lounge is now in the menu.</p></li>
+  </ol>
+  <p class="small">Lounge is built by a software developer using AI tools, and includes AI-generated code. It’s open source, so you can <a href="https://github.com/spareloop/lounge">read all of it</a> before you install. If it’s not for you, uninstall it from the same page.</p>
+</section>
+
+<section class="scene best">
+  <div class="words">
+    <h2>Then flip two switches</h2>
+    <p>Lounge starts out politely: it adds its own page to the menu and leaves the rest of Stash alone. Turn these on, and the whole of Stash feels like one place.</p>
+    <p>Lounge offers both the first time you open it. They’re also in its settings, behind the gear at the top right of any Lounge page.</p>
+  </div>
+  <figure class="best-shot"><img loading="lazy" src="img/look-scenes.webp" srcset="img/look-scenes-s.webp 1080w, img/look-scenes.webp 2160w" sizes="(min-width: 860px) 62vw, 100vw" width="2160" height="1350" alt="Stash’s own Scenes page in Lounge’s dark colours and typefaces">
+    <figcaption>Stash’s own Scenes page, with the Lounge look on.</figcaption></figure>
+  <div class="flip-this">
+    <h3>Open on Lounge</h3>
+    <p>In <b>Home page</b>, so Stash starts here instead of its own front page.</p>
+    <img loading="lazy" src="img/sw-home.webp" width="1108" height="94" alt="The switch: Open Lounge as Stash’s home page. Stash’s own front page stays one click away.">
+  </div>
+  <div class="flip-this">
+    <h3>Match everything</h3>
+    <p>In <b>Look</b>, so scenes, galleries, tags and even Stash’s settings suit your colour.</p>
+    <img loading="lazy" src="img/sw-look.webp" width="1108" height="132" alt="The switch: Use the Lounge look across all of Stash. Restyles Stash’s own pages to match Lounge.">
+  </div>
+  <p class="small">Set from the welcome card, they apply to every device. Changes in the settings stay on that device, unless you choose <b>Use on every device</b>.</p>
+</section>
+</main>
+
+<footer>
+  <nav aria-label="More">
+    <a href="https://github.com/spareloop/lounge">Source code</a>
+    <a href="https://github.com/spareloop/lounge/blob/main/docs/AI-SERVERS.md">AI server guide</a>
+    <a href="https://github.com/spareloop/lounge/blob/main/CHANGELOG.md">What’s new</a>
+    <a href="https://github.com/spareloop/lounge/issues/new/choose">Report a problem</a>
+  </nav>
+  <p>Free and open source under the AGPL-3.0. A community plugin, not part of the <a href="https://stashapp.cc">Stash</a> project.</p>
+  <p>Pictures and clips: <i>Big Buck Bunny</i>, <i>Sintel</i>, <i>Tears of Steel</i> and <i>Elephants Dream</i>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The names and titles shown are made up.</p>
+</footer>
+</body>
+</html>

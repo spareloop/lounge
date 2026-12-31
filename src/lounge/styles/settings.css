@@ -1,0 +1,186 @@
+/* The settings editor, in the Lounge drawer and in Stash's Settings, Plugins. */
+
+.lounge .lg-settings { display: flex; flex-direction: column; }
+.lounge .lg-set-field { display: flex; flex-direction: column; gap: 6px; }
+.lounge .lg-set-field > .lg-field-label { margin-bottom: 2px; }
+.lounge .lg-set-field .lg-field,
+.lounge .lg-set-field .lg-toggle { margin: 0; }
+.lounge .lg-confirm { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 4px; background: var(--lg-ink); border: 1px solid var(--lg-line); }
+.lounge .lg-confirm p { font-size: 14px; }
+.lounge .lg-override {
+  font-size: 13px;
+  color: var(--lg-accent-text);
+  margin-top: 4px;
+}
+.lounge .lg-cover-btn { margin: 6px 0 0 76px; }
+
+/* Accent colour picker */
+.lounge .lg-accent { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.lounge .lg-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.lounge .lg-swatch {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+  cursor: pointer;
+  transition: filter .15s;
+}
+.lounge .lg-swatch:hover { filter: brightness(1.15); }
+.lounge .lg-swatch.is-on { border-color: var(--lg-ivory); box-shadow: 0 0 0 2px var(--lg-ink) inset; }
+.lounge .lg-swatch-custom {
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#e07a4f, #c9a36a, #4fb08c, #7fb3d5, #a68be0, #d98a9b, #e07a4f);
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+}
+.lounge .lg-swatch-custom.is-on span { display: none; }
+.lounge .lg-swatch-custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.lounge .lg-accent-hex { width: 110px; font-family: ui-monospace, monospace; text-transform: lowercase; }
+
+/* Under Stash's Settings, Plugins: just the way to the Settings page. */
+.lounge.lg-in-stash { min-height: 0; padding: 8px 15px 12px; background: transparent; overflow: visible; }
+.lounge.lg-in-stash .lg-btn { display: inline-flex; }
+
+/* Lists that grow as you scroll. */
+.lounge .lg-end { height: 1px; }
+.lounge .lg-more-loading { text-align: center; color: var(--lg-muted); padding: 24px; font-size: 14px; }
+
+/* Menu and part. The menu is a row of chips where there's little room (phones, the TV drawer) and a column
+   beside the settings where there's more. */
+.lounge .lg-settings { container-type: inline-size; }
+.lounge .lg-setpage .lg-settings { padding: 0 var(--lg-pad); max-width: 1180px; }
+.lounge .lg-set-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 20px; }
+.lounge .lg-set-nav-group { display: contents; }
+.lounge .lg-set-nav-label { display: none; }
+.lounge .lg-set-link { padding: 8px 12px; border-radius: 6px; border-bottom: 2px solid transparent; color: var(--lg-muted); font-size: 14px; line-height: 1.3; transition: color .15s, background-color .15s; }
+.lounge .lg-set-link:hover { color: var(--lg-ivory); }
+.lounge .lg-set-link.is-on { color: var(--lg-ivory); background: var(--lg-raised); border-bottom-color: var(--lg-accent); border-radius: 6px 6px 0 0; }
+.lounge .lg-set-part { min-width: 0; }
+.lounge .lg-set-part-head h2 { font-family: var(--lg-display); font-size: 30px; font-weight: 500; line-height: 1.15; }
+.lounge .lg-set-part-head .lg-link-btn { font-size: inherit; margin-left: 4px; }
+.lounge .lg-set-group { scroll-margin-top: calc(var(--lg-nav-h, 48px) + 16px); }
+
+@media (min-width: 900px) {
+  .lounge .lg-setpage .lg-settings { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 64px; align-items: start; container-type: normal; }
+  .lounge .lg-setpage .lg-set-nav { position: sticky; top: calc(var(--lg-nav-h, 48px) + 24px); flex-direction: column; flex-wrap: nowrap; gap: 24px; padding: 6px 0; }
+  .lounge .lg-setpage .lg-set-nav-group { display: flex; flex-direction: column; gap: 2px; }
+  .lounge .lg-setpage .lg-set-nav-label { display: block; padding: 0 14px 6px; color: var(--lg-muted); font-size: 13px; }
+  .lounge .lg-setpage .lg-set-link { padding: 9px 14px 7px; font-size: 15px; color: var(--lg-ivory); opacity: .72; }
+  .lounge .lg-setpage .lg-set-link:hover { opacity: 1; }
+  .lounge .lg-setpage .lg-set-link.is-on { opacity: 1; }
+  .lounge .lg-setpage .lg-set-part { container-type: inline-size; }
+}
+
+/* A setting: name and explanation on the left, the control on the right, where there's room. */
+@container (min-width: 600px) {
+  .lounge .lg-set-field.has-label,
+  .lounge .lg-set-field > .lg-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: center; }
+  .lounge .lg-set-field > .lg-field > .lg-field-label { margin: 0; }
+  .lounge .lg-set-field > .lg-field > .lg-field-label { grid-area: 1 / 1; align-self: end; }
+  .lounge .lg-set-field > .lg-field > .lg-field-label:nth-last-child(2) { grid-row: 1 / span 2; align-self: center; }
+  .lounge .lg-set-field > .lg-field > .lg-seg { grid-area: 1 / 2 / span 2; }
+  .lounge .lg-set-field > .lg-field > .lg-hint { grid-area: 2 / 1; align-self: start; max-width: 60ch; margin-top: 4px; }
+  .lounge .lg-set-field > .lg-field .lg-seg-opt { flex: none; padding: 0 18px; }
+  .lounge .lg-set-field.has-label > .lg-field-label { align-self: end; margin: 0; }
+  .lounge .lg-set-field.has-label > .lg-field-label:nth-last-child(2) { align-self: center; }
+  .lounge .lg-set-field.has-label > .lg-hint { grid-area: 2 / 1; align-self: start; margin-top: 4px; }
+  .lounge .lg-set-field.has-label > .lg-field-label:nth-last-child(3) + * { grid-area: 1 / 2 / span 2; }
+  .lounge .lg-set-field.has-label > .lg-input { width: 240px; }
+  .lounge .lg-set-field .lg-toggle .lg-hint { max-width: 60ch; margin-top: 4px; }
+  .lounge .lg-set-field .lg-toggle { align-items: center; }
+  .lounge .lg-set-group { padding: 28px 0; }
+}
+
+/* Text with a button (scenes hidden from Ambient) */
+.lounge .lg-set-hidden { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.lounge .lg-set-hidden p { font-size: 14px; }
+
+/* Features */
+.lounge .lg-feats { list-style: none; margin: 0; padding: 0; display: grid; }
+.lounge .lg-feat { padding: 18px 0; border-top: 1px solid var(--lg-line); display: grid; gap: 6px; }
+.lounge .lg-feat:first-child { border-top: 0; padding-top: 0; }
+.lounge .lg-feat p { margin: 0; font-size: 14px; line-height: 1.5; max-width: 72ch; color: var(--lg-muted); }
+.lounge .lg-feat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.lounge .lg-feat-head strong { font-size: 16px; font-weight: 600; }
+.lounge .lg-feat-state { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--lg-muted); text-align: right; }
+.lounge .lg-feat-state::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lg-muted); }
+.lounge .lg-feat.is-ready .lg-feat-state::before { background: #7fd1a3; }
+.lounge .lg-feat.is-partial .lg-feat-state::before { background: #e6c07a; }
+.lounge .lg-feat.is-needs .lg-feat-state::before { background: #f0a08c; }
+.lounge .lg-feat .lg-feat-needs span { color: var(--lg-ivory); font-weight: 600; }
+.lounge .lg-feat .lg-feat-howto { color: var(--lg-ivory); }
+.lounge .lg-set-group > .lg-link-btn { align-self: flex-start; }
+.lounge .lg-feat-howto .lg-link-btn { font-size: inherit; margin-left: 4px; }
+
+.lounge .lg-set-group > h3 + .lg-hint { margin-top: -14px; }
+.lounge .lg-settings .lg-error { padding: 0; margin: 6px 0 0; }
+.lounge .lg-settings .lg-actions { align-items: center; }
+
+
+/* Report a problem */
+.lounge .lg-report { gap: 22px; }
+.lounge .lg-report > .lg-hint { margin: 0; max-width: 72ch; }
+.lounge .lg-report textarea.lg-input { height: auto; padding: 10px 12px; line-height: 1.5; resize: vertical; }
+.lounge .lg-report .lg-report-text { font-family: ui-monospace, monospace; font-size: 12.5px; white-space: pre; overflow: auto; }
+.lounge .lg-report .lg-field-label + .lg-hint { margin: 0 0 4px; max-width: 72ch; }
+.lounge .lg-report [role=status] { min-height: 1.45em; margin-top: -10px; }
+.lounge .lg-report a:not(.lg-btn) { color: var(--lg-accent-text); }
+.lounge .lg-btn.is-disabled { opacity: .45; pointer-events: none; }
+.lounge .lg-broken { padding: 120px var(--lg-pad); display: grid; gap: 14px; justify-items: start; }
+
+/* About */
+.lounge .lg-about { gap: 16px; }
+.lounge .lg-about > p { max-width: 68ch; font-size: 15px; line-height: 1.6; color: var(--lg-muted); }
+.lounge .lg-about > .lg-about-lead { font-size: 18px; color: var(--lg-ivory); }
+.lounge .lg-about-facts { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 8px 0 0; }
+.lounge .lg-about-facts dt { font-size: 13px; font-weight: 400; color: var(--lg-muted); }
+.lounge .lg-about-facts dd { margin: 2px 0 0; font-size: 16px; font-variant-numeric: tabular-nums; }
+.lounge .lg-about-facts a, .lounge .lg-about-links a { color: var(--lg-accent-text); }
+.lounge .lg-about-facts a:hover, .lounge .lg-about-links a:hover { color: var(--lg-accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+.lounge .lg-about-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lounge .lg-about-links a { font-size: 15px; font-weight: 600; }
+.lounge .lg-about-links span { display: block; margin-top: 2px; font-size: 13px; color: var(--lg-muted); }
+.lounge .lg-about-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px 40px; }
+.lounge .lg-about-keys h4 { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+.lounge .lg-about-keys dl { margin: 0; display: grid; gap: 8px; }
+.lounge .lg-about-keys dl > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.lounge .lg-about-keys dd { margin: 0; font-size: 14px; color: var(--lg-muted); }
+.lounge .lg-about-keys kbd { font: inherit; font-size: 13px; color: var(--lg-ivory); background: none; padding: 0; box-shadow: none; }
+
+/* Hardware guide */
+.lounge .lg-hw { scroll-margin-top: calc(var(--lg-nav-h, 48px) + 16px); margin-top: 6px; border: 1px solid var(--lg-line); border-radius: 12px; padding: 12px 16px; }
+.lounge .lg-hw summary { cursor: pointer; font-weight: 600; }
+.lounge .lg-hw p, .lounge .lg-hw li { font-size: 14px; line-height: 1.5; }
+.lounge .lg-hw h4 { margin: 16px 0 6px; font-size: 15px; }
+.lounge .lg-hw ul { padding-left: 18px; margin: 0; display: grid; gap: 6px; }
+.lounge .lg-hw-table { display: grid; margin: 12px 0; border: 1px solid var(--lg-line); border-radius: 10px; overflow: hidden; }
+.lounge .lg-hw-table > div { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; }
+.lounge .lg-hw-table > div + div { border-top: 1px solid var(--lg-line); }
+.lounge .lg-hw-table span { padding: 8px 10px; font-size: 13px; line-height: 1.4; }
+.lounge .lg-hw-table span:first-child { font-weight: 600; }
+.lounge .lg-hw-headrow { background: rgba(255, 255, 255, .04); color: var(--lg-muted); }
+@media (max-width: 640px) {
+  .lounge .lg-hw-table > div { grid-template-columns: 1fr; }
+  .lounge .lg-hw-headrow { display: none !important; }
+}
+
+/* The welcome card, the first time Lounge opens. */
+.lounge .lg-welcome {
+  position: fixed; left: 24px; bottom: 24px; z-index: 1040; width: min(400px, calc(100vw - 32px)); padding: 20px 22px 22px;
+  display: grid; gap: 16px; border-radius: 12px; background: var(--lg-surface); border: 1px solid var(--lg-line);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .6); animation: lg-rise .5s var(--lg-ease) .6s both;
+}
+.lounge .lg-welcome header { display: flex; align-items: center; justify-content: space-between; }
+.lounge .lg-welcome h2 { font-family: var(--lg-display); font-size: 25px; font-weight: 500; }
+.lounge .lg-welcome > p { margin-top: -10px; font-size: 14px; color: var(--lg-muted); }
+.lounge .lg-welcome-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.lounge .lg-welcome-row strong { display: block; font-size: 15px; font-weight: 600; }
+.lounge .lg-welcome-row > div span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--lg-muted); }
+.lounge .lg-welcome-row .lg-switch { flex: none; }
+.lounge .lg-welcome footer { display: flex; align-items: center; gap: 18px; margin-top: 2px; }
+@media (max-width: 600px) { .lounge .lg-welcome { left: 16px; bottom: 72px; } }
+@media (prefers-reduced-motion: reduce) { .lounge .lg-welcome { animation: none; } }

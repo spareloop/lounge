@@ -1,0 +1,57 @@
+name: Lounge Tidy
+description: An add-on for Lounge. Suggests clearer scene titles and titles for untitled scenes using AI models on your own hardware (Ollama or any OpenAI-compatible server), and finds studio intros so they're skipped during playback and left out of previews. Nothing changes until you approve it on Lounge's Tidy up page. Requires Lounge and Python; the AI features need an AI server you run (intro finding doesn't).
+version: 1.0.2
+url: https://github.com/spareloop/lounge
+exec:
+  - python
+  - "{pluginDir}/lounge_tidy.py"
+interface: raw
+ui:
+  requires:
+    - lounge
+  javascript:
+    - lounge-tidy.js
+  css:
+    - lounge-tidy.css
+  # After dark's frames (plugin-data/lounge-tidy/frames, reached through assets/frames)
+  assets:
+    /: assets
+# Lounge has its own form for these: Lounge settings, Tidy up.
+settings:
+  aiServer:
+    displayName: AI server type
+    description: "ollama (default) or openai for any OpenAI-compatible server (LM Studio, llama.cpp, KoboldCpp, vLLM)."
+    type: STRING
+  aiUrl:
+    displayName: AI server address
+    description: Leave empty to look on this computer and the Docker host automatically. For example http://192.168.1.20:11434
+    type: STRING
+  aiKey:
+    displayName: API key
+    description: Only if your server asks for one.
+    type: STRING
+  titleModel:
+    displayName: Text model
+    description: Leave empty to use the best installed one.
+    type: STRING
+  visionModel:
+    displayName: Vision model
+    description: A model that can see images. Leave empty to use the best installed one.
+    type: STRING
+tasks:
+  - name: Suggest better titles
+    description: Rewrites messy scene titles with your local AI model. Suggestions wait for review on Lounge's Tidy up page.
+    defaultArgs:
+      mode: titles
+  - name: Suggest titles for untitled scenes
+    description: Looks at untitled scenes with your local vision model and suggests titles and tags for review on Lounge's Tidy up page.
+    defaultArgs:
+      mode: untitled
+  - name: After dark scan
+    description: Prepares pictures and words for Lounge's optional After dark mode, with your vision and text models. Nothing in Stash changes. Does nothing in family mode.
+    defaultArgs:
+      mode: dark_scan
+  - name: Find intros
+    description: Compares the opening seconds of each studio's scenes (and across studios) to find shared intros, for review on Lounge's Tidy up page.
+    defaultArgs:
+      mode: intros

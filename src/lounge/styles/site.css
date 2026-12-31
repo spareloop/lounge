@@ -1,0 +1,318 @@
+/* The Lounge look across all of Stash (setting "Use the Lounge look across all
+   of Stash" adds body.lounge-site). Stash's UI is Bootstrap 4 plus its own
+   classes; this restyles colour, type and surfaces without changing layout, so
+   Stash keeps working as it does. */
+
+body.lounge-site {
+  --lg-ink: #0d0c0b;
+  --lg-surface: #171513;
+  --lg-raised: #221f1b;
+  --lg-line: #34302a;
+  --lg-ivory: #f2ede6;
+  --lg-muted: #a1988e;
+  background: var(--lg-ink);
+  color: var(--lg-ivory);
+  font-family: 'Lounge Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body.lounge-site h1, body.lounge-site h2, body.lounge-site h3,
+body.lounge-site .detail-header h2, body.lounge-site .card-section-title, body.lounge-site .modal-title {
+  font-family: 'Lounge Display', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.005em;
+}
+
+/* :where keeps these at the lowest priority, so Lounge's own colours (and
+   Stash components with their own) always win. */
+body.lounge-site :where(a:not(.btn):not(.nav-link)) { color: var(--lg-accent-text); }
+body.lounge-site :where(a:not(.btn):not(.nav-link)):hover { color: var(--lg-accent-hover); }
+body.lounge-site :where(.nav-link) { color: var(--lg-muted); }
+body.lounge-site :where(.nav-link):hover { color: var(--lg-ivory); }
+body.lounge-site .bg-dark { background-color: var(--lg-surface) !important; }
+body.lounge-site ::selection { background: var(--lg-accent); color: var(--lg-on-accent); }
+
+/* Navbar */
+body.lounge-site .navbar,
+body.lounge-site .navbar.bg-dark {
+  background: rgba(13, 12, 11, .86) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--lg-line);
+  box-shadow: none;
+}
+body.lounge-site .navbar .navbar-collapse,
+body.lounge-site .navbar .bg-dark { background: transparent !important; }
+body.lounge-site .navbar .nav-link,
+body.lounge-site .navbar .btn { color: var(--lg-muted); }
+body.lounge-site .navbar .btn:hover { color: var(--lg-ivory); }
+body.lounge-site .navbar .btn.active { color: var(--lg-ivory); box-shadow: inset 0 -2px 0 var(--lg-accent); background: none; }
+
+/* Surfaces */
+body.lounge-site .card,
+body.lounge-site .modal-content,
+body.lounge-site .dropdown-menu,
+body.lounge-site .popover,
+body.lounge-site .list-group-item,
+body.lounge-site .setting-section .card {
+  background: var(--lg-surface);
+  border-color: var(--lg-line);
+  color: var(--lg-ivory);
+}
+body.lounge-site .modal-content, body.lounge-site .modal-body,
+body.lounge-site .modal-header, body.lounge-site .modal-footer,
+body.lounge-site .modal-content .search-term-row { background-color: var(--lg-surface) !important; border-color: var(--lg-line); }
+body.lounge-site .dropdown-item { color: var(--lg-ivory); }
+body.lounge-site .dropdown-item:hover, body.lounge-site .dropdown-item:focus { background: var(--lg-raised); color: var(--lg-ivory); }
+body.lounge-site .dropdown-item.active, body.lounge-site .dropdown-item:active { background: var(--lg-accent); color: var(--lg-on-accent); }
+
+/* Cards in lists: quieter frames, image first */
+body.lounge-site .grid-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body.lounge-site .grid-card .thumbnail-section,
+body.lounge-site .grid-card .card-section-image { border-radius: 3px; overflow: hidden; }
+body.lounge-site .grid-card .card-section-title { font-family: 'Lounge Text', system-ui, sans-serif; font-weight: 500; font-size: 15px; }
+body.lounge-site .grid-card .card-popovers { border-top-color: var(--lg-line); }
+body.lounge-site .grid-card:hover .card-section-title { color: var(--lg-accent-hover); }
+body.lounge-site .performer-card .card-section-title,
+body.lounge-site .studio-card .card-section-title { font-family: 'Lounge Display', Georgia, serif; font-size: 18px; }
+
+/* Buttons and controls */
+body.lounge-site .btn-primary {
+  background: var(--lg-accent);
+  border-color: var(--lg-accent);
+  color: var(--lg-on-accent);
+}
+body.lounge-site .btn-primary:hover,
+body.lounge-site .btn-primary:focus,
+body.lounge-site .btn-primary:not(:disabled):not(.disabled):active {
+  background: var(--lg-accent-hover);
+  border-color: var(--lg-accent-hover);
+  color: var(--lg-on-accent);
+}
+body.lounge-site .btn.minimal,
+body.lounge-site .btn.minimal:not(:disabled):not(.disabled):active {
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+body.lounge-site .btn.minimal:hover { background: rgba(242, 237, 230, .06); color: var(--lg-ivory); }
+body.lounge-site .btn-secondary {
+  background: var(--lg-raised);
+  border-color: var(--lg-line);
+  color: var(--lg-ivory);
+}
+body.lounge-site .btn-secondary:hover { background: #2c2823; border-color: var(--lg-muted); }
+body.lounge-site .btn-link { color: var(--lg-accent-text); }
+body.lounge-site .form-control,
+body.lounge-site .custom-select,
+body.lounge-site .input-control,
+body.lounge-site .react-select__control {
+  background: var(--lg-ink) !important;
+  border-color: var(--lg-line) !important;
+  color: var(--lg-ivory) !important;
+}
+body.lounge-site .form-control:focus { border-color: var(--lg-accent) !important; box-shadow: 0 0 0 2px var(--lg-accent-soft) !important; }
+body.lounge-site .react-select__menu { background: var(--lg-surface) !important; }
+body.lounge-site .react-select__option--is-focused { background: var(--lg-raised) !important; }
+body.lounge-site .custom-control-input:checked ~ .custom-control-label::before,
+body.lounge-site .custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--lg-accent);
+  border-color: var(--lg-accent);
+}
+
+/* Tabs, pills, badges, pagination */
+body.lounge-site .nav-tabs { border-bottom-color: var(--lg-line); }
+body.lounge-site .nav-tabs .nav-link { color: var(--lg-muted); border: 0; }
+body.lounge-site .nav-tabs .nav-link:hover { color: var(--lg-ivory); }
+body.lounge-site .nav-tabs .nav-link.active { background: none; color: var(--lg-ivory); box-shadow: inset 0 -2px 0 var(--lg-accent); }
+body.lounge-site .nav-pills .nav-link.active { background: var(--lg-accent); color: var(--lg-on-accent); }
+body.lounge-site .badge-secondary, body.lounge-site .tag-item {
+  background: var(--lg-raised);
+  color: var(--lg-ivory);
+  border: 1px solid var(--lg-line);
+}
+body.lounge-site .badge-primary { background: var(--lg-accent); color: var(--lg-on-accent); }
+body.lounge-site .pagination .page-link { background: var(--lg-surface); border-color: var(--lg-line); color: var(--lg-ivory); }
+body.lounge-site .pagination .page-item.active .page-link { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+
+/* Detail pages (scene, performer, studio, tag) */
+body.lounge-site .detail-header { background: transparent; }
+body.lounge-site .detail-header .background-image-container { opacity: .35; }
+body.lounge-site .scene-tabs, body.lounge-site .scene-player-container + * { background: transparent; }
+body.lounge-site .rating-stars .filled, body.lounge-site .rating-stars .star-fill { color: var(--lg-accent); }
+body.lounge-site .progress .progress-bar { background-color: var(--lg-accent); }
+/* On cards the bar is the whole length and the indicator is how far you got. */
+body.lounge-site .grid-card .progress-bar { background-color: rgba(242, 237, 230, .22); }
+body.lounge-site .grid-card .progress-indicator { background-color: var(--lg-accent); }
+
+/* Tables and settings */
+body.lounge-site .table { color: var(--lg-ivory); }
+body.lounge-site .table td, body.lounge-site .table th { border-color: var(--lg-line); }
+body.lounge-site #settings-menu-container .nav-link.active,
+body.lounge-site .settings-menu .nav-link.active { background: var(--lg-accent-soft); color: var(--lg-ivory); }
+
+/* Video player accents */
+body.lounge-site .video-js .vjs-play-progress,
+body.lounge-site .video-js .vjs-volume-level { background-color: var(--lg-accent); }
+
+/* Scrollbars */
+body.lounge-site { scrollbar-color: #3b362f var(--lg-ink); }
+
+/* ============================================================ page by page
+   Restyles Stash's own pages to match Lounge without moving anything: every
+   control stays where it is and works as before. */
+
+/* Navbar: buttons that are real actions (e.g. "New") keep their fill. */
+body.lounge-site .navbar .btn-primary:not(.minimal) { color: var(--lg-on-accent); }
+body.lounge-site .navbar .btn-primary:not(.minimal):hover { color: var(--lg-on-accent); background: var(--lg-accent-hover); }
+
+/* ---- list pages: Scenes, Images, Galleries, Groups, Studios, Tags, Markers ---- */
+body.lounge-site .filtered-list-toolbar {
+  background: var(--lg-ink) !important;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+body.lounge-site .sidebar {
+  background: var(--lg-surface) !important;
+  border-right: 1px solid var(--lg-line);
+}
+body.lounge-site .sidebar .sidebar-section-header,
+body.lounge-site .sidebar h3, body.lounge-site .sidebar h4 { font-family: 'Lounge Text', system-ui, sans-serif; font-size: 14px; font-weight: 600; color: var(--lg-ivory); }
+body.lounge-site .btn-secondary.active,
+body.lounge-site .btn-secondary:not(:disabled):not(.disabled).active {
+  background: var(--lg-accent-soft);
+  border-color: var(--lg-accent);
+  color: var(--lg-ivory);
+}
+body.lounge-site .btn-group > .btn-secondary { border-color: var(--lg-line); }
+body.lounge-site input[type=range] { accent-color: var(--lg-accent); }
+body.lounge-site .form-control-range::-webkit-slider-runnable-track { background: var(--lg-line); }
+body.lounge-site .form-control-range::-webkit-slider-thumb { background: var(--lg-accent); }
+body.lounge-site .form-control-range::-moz-range-track { background: var(--lg-line); }
+body.lounge-site .form-control-range::-moz-range-thumb { background: var(--lg-accent); }
+body.lounge-site .filter-tags .badge,
+body.lounge-site .filter-tags .tag-item { background: var(--lg-accent-soft); border-color: var(--lg-accent); color: var(--lg-ivory); }
+
+/* Cards: picture first, quiet text, readable overlays. */
+body.lounge-site .grid-card .card-section { color: var(--lg-ivory); }
+body.lounge-site .grid-card .scene-card-preview,
+body.lounge-site .grid-card .thumbnail-section img,
+body.lounge-site .grid-card .gallery-card-image { transition: filter .25s; }
+body.lounge-site .grid-card:hover .thumbnail-section img,
+body.lounge-site .grid-card:hover .scene-card-preview { filter: brightness(1.08); }
+body.lounge-site .grid-card .studio-overlay a,
+body.lounge-site .grid-card .studio-overlay span {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 1px rgba(0, 0, 0, .9);
+  opacity: .9;
+}
+body.lounge-site .grid-card .card-popovers .btn,
+body.lounge-site .grid-card .card-popovers a { color: var(--lg-muted); }
+body.lounge-site .grid-card .card-popovers .btn:hover,
+body.lounge-site .grid-card .card-popovers a:hover { color: var(--lg-accent-text); }
+body.lounge-site .grid-card .card-popovers svg { color: inherit; }
+body.lounge-site .grid-card .scene-card__description,
+body.lounge-site .grid-card .card-section p { color: var(--lg-muted); font-size: 13px; }
+body.lounge-site .grid-card .card-section-title { color: var(--lg-ivory); }
+
+/* Default pictures (no image set): a quiet placeholder, not a white icon. */
+body.lounge-site img[src*="default=true"] {
+  opacity: .14;
+  object-fit: contain;
+  padding: 18%;
+}
+body.lounge-site .tag-card-image[src*="default=true"],
+body.lounge-site .studio-card-image[src*="default=true"] { background: var(--lg-surface); border-radius: 4px; }
+body.lounge-site .lounge-tag-cover { object-fit: cover; width: 100%; height: 100%; border-radius: 4px; }
+
+/* List and table views */
+body.lounge-site .table-list table,
+body.lounge-site .scene-table { background: transparent; }
+body.lounge-site .table-striped tbody tr,
+body.lounge-site .table-striped tbody tr td { background: transparent !important; }
+body.lounge-site .table-striped tbody tr:nth-of-type(odd) { background: rgba(242, 237, 230, .035) !important; }
+body.lounge-site .table-hover tbody tr:hover { background: var(--lg-accent-soft) !important; color: var(--lg-ivory); }
+
+body.lounge-site .table thead,
+body.lounge-site .table thead tr,
+body.lounge-site .table thead th { background: var(--lg-surface) !important; }
+
+/* Buttons that Stash keeps invisible: the hover magnifier on images and galleries. */
+body.lounge-site .preview-button .btn-primary,
+body.lounge-site .preview-button .btn-primary:hover,
+body.lounge-site .preview-button .btn-primary:focus,
+body.lounge-site .preview-button .btn-primary:not(:disabled):not(.disabled):active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--lg-ivory);
+  box-shadow: none;
+}
+
+/* Panels that are Stash's slate blue */
+body.lounge-site .tasks-panel-queue,
+body.lounge-site .edit-buttons-container { background-color: var(--lg-ink) !important; }
+
+/* ---- scene page (and the same divider on galleries, images...) ---- */
+body.lounge-site [class$="-divider"] > .btn,
+body.lounge-site [class*="-divider "] > .btn,
+body.lounge-site .scene-divider .btn,
+body.lounge-site .scrubber-button {
+  background: var(--lg-surface) !important;
+  border: 1px solid var(--lg-line) !important;
+  color: var(--lg-muted) !important;
+}
+body.lounge-site [class$="-divider"] > .btn:hover,
+body.lounge-site [class*="-divider "] > .btn:hover,
+body.lounge-site .scene-divider .btn:hover,
+body.lounge-site .scrubber-button:hover { background: var(--lg-accent-soft) !important; color: var(--lg-ivory) !important; }
+body.lounge-site .scrubber-wrapper { background: var(--lg-ink); }
+body.lounge-site .scene-tabs h6,
+body.lounge-site .scene-tabs .tab-content h6 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lg-muted);
+}
+body.lounge-site .scene-header-container h3,
+body.lounge-site .scene-header h3 { font-family: 'Lounge Display', Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1.15; }
+body.lounge-site .studio-logo .studio-name { font-family: 'Lounge Display', Georgia, serif; }
+
+/* Tag pills everywhere */
+body.lounge-site .tag-item {
+  border-radius: 14px;
+  padding: 4px 11px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 6px 6px 0;
+}
+body.lounge-site .tag-item a { color: var(--lg-ivory); }
+body.lounge-site .tag-item:hover { border-color: var(--lg-accent); }
+
+/* ---- detail pages: performer (Stash's), studio, tag, group ---- */
+body.lounge-site .detail-header h2,
+body.lounge-site .detail-header .name {
+  font-family: 'Lounge Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -.01em;
+}
+body.lounge-site .detail-header .detail-header-image img,
+body.lounge-site .detail-header .logo { border-radius: 6px; }
+body.lounge-site .detail-header .details-edit .btn { border-radius: 18px; padding-left: 14px; padding-right: 14px; }
+body.lounge-site .detail-item-title, body.lounge-site .detail-header dt { color: var(--lg-muted); font-weight: 500; }
+
+/* ---- settings ---- */
+body.lounge-site #settings-container h1,
+body.lounge-site #settings-container h2 { font-family: 'Lounge Display', Georgia, serif; font-weight: 500; }
+body.lounge-site .setting-section > .card,
+body.lounge-site .setting-section .card { border-radius: 8px; }
+body.lounge-site .setting { border-bottom: 1px solid var(--lg-line); }
+body.lounge-site .setting:last-child { border-bottom: 0; }
+body.lounge-site .setting .sub-heading, body.lounge-site .setting .text-muted { color: var(--lg-muted) !important; }
+
+/* Toasts and tooltips */
+body.lounge-site .toast { background: var(--lg-raised); border-color: var(--lg-line); color: var(--lg-ivory); }
+body.lounge-site .tooltip-inner { background: var(--lg-raised); color: var(--lg-ivory); }

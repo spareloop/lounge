@@ -1,0 +1,9 @@
+node_modules/
+.env
+dist/
+# Demo Stash state and sample media: generated, large, never committed.
+demo/config/
+demo/media/
+demo/state/
+__pycache__/
+*.pyc
